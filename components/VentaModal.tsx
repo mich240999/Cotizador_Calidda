@@ -399,9 +399,9 @@ export default function VentaModal({ onClose, prefill }: { onClose: () => void; 
         ...(esPrefill && nombreAsesorActual ? { asesor: nombreAsesorActual } : {}),
         asesor_telefono: asesorTel.trim(),
         tea: esAdmin ? Number(items[0]?.tea ?? 40) : 40,
-        ...(!tieneAbonoInicial && codigoAudio.trim() ? { codigo_llamada: codigoAudio.trim() } : {}),
-        ...(tieneAbonoInicial && voucherSolicitud.trim() ? { voucher_solicitud_url: voucherSolicitud.trim() } : {}),
-        ...(!tieneAbonoInicial && contratoFisico.trim() ? { contrato_fisico_url: contratoFisico.trim() } : {}),
+        ...(codigoAudio.trim() ? { codigo_llamada: codigoAudio.trim() } : {}),
+        ...(voucherSolicitud.trim() ? { voucher_solicitud_url: voucherSolicitud.trim() } : {}),
+        ...(contratoFisico.trim() ? { contrato_fisico_url: contratoFisico.trim() } : {}),
         observaciones: obsFinal,
         ...(esPrefill
           ? {
@@ -747,18 +747,16 @@ export default function VentaModal({ onClose, prefill }: { onClose: () => void; 
           <section className="card !shadow-none p-5">
             <h3 className="font-bold">Respaldo de la solicitud <span className="text-red-600">*</span></h3>
             <p className="text-xs text-slate-500 mb-3">{tieneAbonoInicial ? "Con abono, el voucher es obligatorio." : "Sin abono, son obligatorios el código de llamada y el contrato físico."}</p>
-              {!tieneAbonoInicial && <>
-              <div className="mt-3">
-                <label className="label">Código de llamada *</label>
-                <input required className="input" maxLength={60} value={codigoAudio} onChange={(e) => setCodigoAudio(e.target.value)} placeholder="Código informado en la solicitud" />
-              </div>
-              <div className="mt-3">
-                <Adjunto titulo="Contrato físico firmado (PDF o foto) *" url={contratoFisico} setUrl={setContratoFisico} onFile={(f) => subirArchivo(f, setContratoFisico, "contrato", "adjuntos")} obligatorio />
-              </div>
-              </>}
-              {tieneAbonoInicial && <div className="mt-3">
-                <Adjunto titulo="Voucher del abono (PDF o foto) *" url={voucherSolicitud} setUrl={setVoucherSolicitud} onFile={(f) => subirArchivo(f, setVoucherSolicitud, "voucher", "comprobantes")} obligatorio />
-              </div>}
+            <div className="mt-3">
+              <label className="label">Código de llamada{tieneAbonoInicial ? " (opcional)" : " *"}</label>
+              <input required={!tieneAbonoInicial} className="input" maxLength={60} value={codigoAudio} onChange={(e) => setCodigoAudio(e.target.value)} placeholder="Código informado en la solicitud" />
+            </div>
+            <div className="mt-3">
+              <Adjunto titulo={`Contrato físico firmado (PDF o foto)${tieneAbonoInicial ? " · Opcional" : " *"}`} url={contratoFisico} setUrl={setContratoFisico} onFile={(f) => subirArchivo(f, setContratoFisico, "contrato", "adjuntos")} obligatorio={!tieneAbonoInicial} />
+            </div>
+            <div className="mt-3">
+              <Adjunto titulo={`Voucher (PDF o foto)${tieneAbonoInicial ? " *" : " · Opcional"}`} url={voucherSolicitud} setUrl={setVoucherSolicitud} onFile={(f) => subirArchivo(f, setVoucherSolicitud, "voucher", "comprobantes")} obligatorio={tieneAbonoInicial} />
+            </div>
           </section>
 
           <section>

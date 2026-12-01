@@ -497,7 +497,6 @@ const EsquemaCrearSolicitud = z.object({
   } else {
     if (!v.codigo_llamada.trim()) ctx.addIssue({ code: "custom", path: ["codigo_llamada"], message: "Ingresa el código de llamada." });
     if (!v.contrato_fisico_url) ctx.addIssue({ code: "custom", path: ["contrato_fisico_url"], message: "Adjunta el contrato físico firmado." });
-    if (v.voucher_solicitud_url) ctx.addIssue({ code: "custom", path: ["voucher_solicitud_url"], message: "No se puede adjuntar voucher si la solicitud no tiene abono." });
   }
 });
 
